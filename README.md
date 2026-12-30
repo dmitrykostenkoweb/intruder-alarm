@@ -23,18 +23,18 @@ Arm it and walk off. The Mac looks unlocked, but the desktop is only a frozen pi
 
 - macOS 14 or later
 - Apple silicon or Intel (universal binary; the Intel build is untested)
-- Xcode Command Line Tools to build it (`xcode-select --install`)
 
 ## Install
 
-There is no Xcode project and there are no dependencies.
+1. Download `IntruderAlarm.zip` from the [latest release](https://github.com/dmitrykostenkoweb/intruder-alarm/releases/latest) and unzip it.
+2. Move `Intruder Alarm.app` to `Applications`.
+3. The app is not notarized by Apple, so macOS blocks the first launch. Clear the quarantine flag once:
 
-```bash
-git clone https://github.com/dmitrykostenkoweb/intruder-alarm.git
-cd intruder-alarm
-./build.sh install
-open ~/Applications/"Intruder Alarm.app"
-```
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/Intruder Alarm.app"
+   ```
+
+   Or try to open it, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
 
 On first launch, choose a disarm passphrase. It is stored in your login keychain.
 
@@ -74,7 +74,17 @@ Run `pkill "Intruder Alarm"` over SSH, or hold the power button. Then choose **C
 
 The app covers each display with a borderless window above everything else and swallows all input. macOS kiosk options disable app switching and Force Quit. The fake desktop comes from ScreenCaptureKit.
 
-`./build.sh` builds `build/Intruder Alarm.app`, `./build.sh test` runs the detector tests and `./build.sh release` zips the app.
+## Build from source
+
+You need the Xcode Command Line Tools (`xcode-select --install`). There is no Xcode project and there are no dependencies.
+
+```bash
+git clone https://github.com/dmitrykostenkoweb/intruder-alarm.git
+cd intruder-alarm
+./build.sh install
+```
+
+`./build.sh` builds `build/Intruder Alarm.app`, `./build.sh install` also copies it to `~/Applications`, `./build.sh test` runs the detector tests and `./build.sh release` zips the app.
 
 ## Limitations
 
